@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Tanha";
+  src: url("/fonts/Tanha.woff") format("woff"),
+       url("/fonts/Tanha.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-paper: #faf7f2;
+  --bg-card: #ffffff;
+  --bg-subtle: #f2ece1;
+  --text-ink: #1f1d1a;
+  --text-muted: #726a5e;
+  --border-hairline: #e6dfd3;
+  --accent-love: #9e3b2e;
+  --accent-love-soft: #f6e8e5;
+}
+
+.dark {
+  --bg-paper: #141312;
+  --bg-card: #1b1917;
+  --bg-subtle: #24211e;
+  --text-ink: #ebe6dc;
+  --text-muted: #9e9689;
+  --border-hairline: #2d2925;
+  --accent-love: #d46a5b;
+  --accent-love-soft: #2e1d1b;
+}
+
+html,
+body {
+  font-family: "Tanha", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.poem-prose p {
+  margin-bottom: 1.5em;
+}
+
+.poem-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.poem-prose blockquote {
+  border-inline-start: 2px solid var(--border-hairline);
+  padding-inline-start: 1rem;
+  color: var(--text-muted);
+  margin: 1.25em 0;
+}
+
+.poem-prose h2,
+.poem-prose h3,
+.poem-prose h4 {
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.75em;
+}
+
+.poem-prose a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border-hairline);
+}
