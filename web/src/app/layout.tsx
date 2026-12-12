@@ -3,7 +3,7 @@ import "./globals.css";
 import { PoetshitProvider } from "@/components/PoetshitProvider";
 import { Header } from "@/components/Header";
 
-const SITE_TITLE = "اکولالیا پلاس — مطالعه اشعار جهان";
+const SITE_TITLE = "اکولالیا - آرشیو اشعار جهان";
 const SITE_DESCRIPTION =
   "دسترسی ساده و مدرن به گزیده‌ای از اشعار ترجمه‌شده شاعران جهان برگرفته از آرشیو اکولالیا";
 
