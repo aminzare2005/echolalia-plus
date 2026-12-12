@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { PoetshitProvider } from "@/components/PoetshitProvider";
 import { Header } from "@/components/Header";
@@ -55,6 +56,7 @@ export default function RootLayout({
           <Header />
           {children}
         </PoetshitProvider>
+        <Analytics />
       </body>
     </html>
   );
