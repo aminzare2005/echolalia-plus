@@ -3,9 +3,39 @@ import "./globals.css";
 import { PoetshitProvider } from "@/components/PoetshitProvider";
 import { Header } from "@/components/Header";
 
+const SITE_TITLE = "اکولالیا پلاس — مطالعه اشعار جهان";
+const SITE_DESCRIPTION =
+  "دسترسی ساده و مدرن به گزیده‌ای از اشعار ترجمه‌شده شاعران جهان برگرفته از آرشیو اکولالیا";
+
 export const metadata: Metadata = {
-  title: "اکولالیا پلاس — مطالعه شعر",
-  description: "مطالعه اشعار اکولالیا",
+  metadataBase: new URL(
+    process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000"
+  ),
+  title: {
+    default: SITE_TITLE,
+    template: "%s | اکولالیا پلاس",
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: "اکولالیا پلاس",
+    locale: "fa_IR",
+    type: "website",
+    images: ["/images/echolalia-logo.png"],
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/images/echolalia-logo.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("echolalia-plus:v1")||localStorage.getItem("poetshit:v1");if(s&&JSON.parse(s).theme==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();`;
