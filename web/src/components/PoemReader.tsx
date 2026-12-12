@@ -61,13 +61,28 @@ export function PoemReader() {
       ) {
         return;
       }
-      if (e.key === "l" || e.key === "L" || e.key === "ArrowRight") {
+      if (
+        e.code === "KeyL" ||
+        e.key === "l" ||
+        e.key === "L" ||
+        e.key === "م" ||
+        e.key === "ArrowRight"
+      ) {
         e.preventDefault();
         handleAction("love");
-      } else if (e.key === "s" || e.key === "S" || e.key === "ArrowLeft") {
+      } else if (
+        e.code === "KeyS" ||
+        e.key === "s" ||
+        e.key === "S" ||
+        e.key === "س" ||
+        e.key === "ArrowLeft"
+      ) {
         e.preventDefault();
         handleAction("reads");
-      } else if ((e.key === "z" || e.key === "Z") && lastAction) {
+      } else if (
+        (e.code === "KeyZ" || e.key === "z" || e.key === "Z" || e.key === "ظ") &&
+        lastAction
+      ) {
         e.preventDefault();
         handleUndo();
       }
