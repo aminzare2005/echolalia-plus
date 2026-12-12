@@ -3,8 +3,8 @@
 import json
 import httpx
 
-from poetshit.db import get_connection
-from poetshit.sync import EcholaliaClient, build_sher_subtree, reclean_all, sync_all
+from echolalia_plus.db import get_connection
+from echolalia_plus.sync import EcholaliaClient, build_sher_subtree, reclean_all, sync_all
 
 
 def test_build_sher_subtree_excludes_other_roots():

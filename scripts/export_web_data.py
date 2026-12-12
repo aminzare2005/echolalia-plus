@@ -1,4 +1,4 @@
-"""Export poems from data/poetshit.db into web/public/data/poems.json."""
+"""Export poems from data/echolalia-plus.db into web/public/data/poems.json."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = ROOT / "data" / "poetshit.db"
+DB_PATH = ROOT / "data" / "echolalia-plus.db"
 OUT_PATH = ROOT / "web" / "public" / "data" / "poems.json"
 
 

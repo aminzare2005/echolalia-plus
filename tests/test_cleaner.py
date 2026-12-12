@@ -1,6 +1,6 @@
 """Unit tests for HTML cleaning and Markdown conversion."""
 
-from poetshit.cleaner import clean_title, html_to_markdown
+from echolalia_plus.cleaner import clean_title, html_to_markdown
 
 
 def test_clean_title_unescapes_entities():

@@ -10,8 +10,8 @@ from typing import Callable, Iterator
 
 import httpx
 
-from poetshit.cleaner import clean_title, html_to_markdown
-from poetshit.db import (
+from echolalia_plus.cleaner import clean_title, html_to_markdown
+from echolalia_plus.db import (
     PoemRecord,
     get_connection,
     init_db,
@@ -42,7 +42,7 @@ class EcholaliaClient:
         self._client = httpx.Client(
             base_url=base_url,
             timeout=timeout,
-            headers={"User-Agent": "poetshit/0.1.0 (+https://echolalia.ir)"},
+            headers={"User-Agent": "echolalia-plus/0.1.0 (+https://echolalia.ir)"},
             transport=transport,
             follow_redirects=True,
         )

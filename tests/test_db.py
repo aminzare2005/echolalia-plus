@@ -1,6 +1,6 @@
 """Unit tests for SQLite schema, idempotent upserts, and stats."""
 
-from poetshit.db import (
+from echolalia_plus.db import (
     PoemRecord,
     get_connection,
     get_stats,

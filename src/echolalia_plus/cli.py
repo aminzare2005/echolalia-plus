@@ -6,15 +6,15 @@ import argparse
 import sys
 from pathlib import Path
 
-from poetshit.db import get_connection, get_stats, init_db
-from poetshit.sync import reclean_all, sync_all
+from echolalia_plus.db import get_connection, get_stats, init_db
+from echolalia_plus.sync import reclean_all, sync_all
 
-DEFAULT_DB_PATH = "data/poetshit.db"
+DEFAULT_DB_PATH = "data/echolalia-plus.db"
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="poetshit",
+        prog="echolalia-plus",
         description="Sync and manage Persian/translated poems from echolalia.ir",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)

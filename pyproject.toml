@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "poetshit"
+name = "echolalia-plus"
 version = "0.1.0"
 description = "Sync poems from echolalia.ir into a clean Markdown + SQLite store"
 readme = "README.md"
@@ -20,7 +20,7 @@ dev = [
 ]
 
 [project.scripts]
-poetshit = "poetshit.cli:main"
+echolalia-plus = "echolalia_plus.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
