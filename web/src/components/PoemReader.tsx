@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ExternalLink, Heart, RotateCcw } from "lucide-react";
 import { PoemMarkdown } from "@/components/PoemMarkdown";
 import { usePoetshit } from "@/components/PoetshitProvider";
+import { trackVirtualPageView } from "@/lib/analytics";
 import { pickNextPoem, toPersianDigits } from "@/lib/storage";
 import type { Decision, DecisionEntry, Poem } from "@/types/poem";
 
@@ -28,6 +29,7 @@ export function PoemReader() {
   const handleAction = useCallback(
     (decision: Decision) => {
       if (!currentPoem) return;
+      trackVirtualPageView(decision === "love" ? "love-clicked" : "skip-clicked");
       const previousEntry = decidePoem(currentPoem.id, decision);
       setLastAction({ poem: currentPoem, previousEntry });
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown, Download, ExternalLink, HeartOff, Upload } from "lucide-react";
 import { PoemMarkdown } from "@/components/PoemMarkdown";
 import { usePoetshit } from "@/components/PoetshitProvider";
+import { trackVirtualPageView } from "@/lib/analytics";
 import { toPersianDigits } from "@/lib/storage";
 
 export default function LovedPage() {
@@ -14,6 +15,7 @@ export default function LovedPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleExport = () => {
+    trackVirtualPageView("export-clicked");
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -26,6 +28,7 @@ export default function LovedPage() {
   const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    trackVirtualPageView("import-clicked");
     const reader = new FileReader();
     reader.onload = () => {
       const ok = importState(String(reader.result ?? ""));
