@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   ),
   title: {
     default: SITE_TITLE,
-    template: "%s | اکولالیا پلاس",
+    template: "%s - اکولالیا پلاس",
   },
   description: SITE_DESCRIPTION,
   openGraph: {
